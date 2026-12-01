@@ -13,7 +13,7 @@ const label = "font-mono text-[0.75rem] uppercase tracking-[0.16em] text-cloud/7
 
 /**
  * Connexion PARTICIPANTS : même mécanisme que STAFF HQ (code à 6 chiffres reçu par e-mail ; lien magique aussi accepté). Aucun mot de passe.
- * Aucun compte n'est créé ici : seuls les comptes préparés par l'organisation peuvent se connecter. Messages neutres (jamais d'indice sur l'existence d'une adresse).
+ * Aucun compte n'est créé ici : la connexion ne crée jamais de compte (l'inscription est un parcours séparé, avec CGU, majorité et CAPTCHA). Messages neutres (jamais d'indice sur l'existence d'une adresse).
  */
 export function ParticipantLogin({ signupEnabled = false }: { signupEnabled?: boolean }) {
   const q = useSearchParams(); const next = safeParticipantNext(q.get("next"));
@@ -24,9 +24,9 @@ export function ParticipantLogin({ signupEnabled = false }: { signupEnabled?: bo
       <Wordmark />
       <p className="mt-12 font-mono text-[0.75rem] uppercase tracking-[0.22em] text-sky">Mon espace</p>
       <h1 className="font-display mt-2 text-[clamp(2.1rem,10.5vw,3rem)] leading-[0.95]">Connexion</h1>
-      <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-snug text-cloud/85">Connectez-vous avec l&apos;adresse e-mail de votre invitation SKYLINE. Aucun mot de passe : un code vous est envoyé.</p>
+      <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-snug text-cloud/85">Connectez-vous avec votre adresse e-mail. Aucun mot de passe : un code vous est envoyé.</p>
 
-      {denied && <p role="alert" className="mt-6 rounded-[8px] border border-sunset/60 p-4 text-[0.95rem] leading-snug">Ce compte n&apos;a pas accès à l&apos;espace participants (accès non activé ou compte désactivé). Contactez l&apos;organisation SKYLINE.</p>}
+      {denied && <p role="alert" className="mt-6 rounded-[8px] border border-sunset/60 p-4 text-[0.95rem] leading-snug">Ce compte n&apos;a pas accès à l&apos;espace participants (inscription non terminée ou compte désactivé). Terminez votre inscription ou contactez l&apos;organisation SKYLINE.</p>}
       {failed && <p role="alert" className="mt-6 rounded-[8px] border border-sunset/60 p-4 text-[0.95rem] leading-snug">Le lien de connexion est invalide ou expiré. Demandez un nouveau code.</p>}
 
       {step === "email" ? (
@@ -51,8 +51,9 @@ export function ParticipantLogin({ signupEnabled = false }: { signupEnabled?: bo
         </form>
       )}
 
+      {denied && signupEnabled && <Link href="/v3/signup/complete" data-testid="finish-signup" className={cn(btn, "mt-6 bg-cloud text-jet")}>Terminer mon inscription</Link>}
       {denied && <form method="post" action="/auth/signout" className="mt-6"><input type="hidden" name="to" value="/v3/login" /><button type="submit" className="min-h-11 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-dim underline underline-offset-4">Se déconnecter</button></form>}
-      {signupEnabled && <Link href="/v3/signup" data-testid="signup-link" className="mt-6 inline-flex min-h-11 items-center font-mono text-[0.78rem] uppercase tracking-[0.16em] text-sky">Créer un compte →</Link>}
+      {signupEnabled ? <div className="mt-8 border-t border-line pt-6" data-testid="signup-cta"><p className="text-[0.95rem] text-cloud/85">Nouveau sur SKYLINE ?</p><Link href="/v3/signup" data-testid="signup-link" className={cn(btn, "mt-3 border border-silver/45")}>Créer un compte</Link></div> : <p className="mt-8 border-t border-line pt-6 text-[0.88rem] leading-snug text-dim" data-testid="signup-closed">L&apos;inscription n&apos;est pas encore ouverte. Revenez bientôt.</p>}
       <Link href="/v3" className="mt-2 inline-flex min-h-11 items-center font-mono text-[0.78rem] uppercase tracking-[0.16em] text-sky">Retour à l&apos;application →</Link>
     </main>
   );

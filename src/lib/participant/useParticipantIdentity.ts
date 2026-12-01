@@ -8,7 +8,7 @@ import type { ParticipantProfile } from "./access";
  * Une seule lecture partagée par tous les composants de la page ; `refreshParticipantIdentity()` après une modification du profil.
  */
 export type ParticipantIdentity =
-  | { status: "loading" } | { status: "off" } | { status: "misconfigured"; configError: string } | { status: "anonymous" } | { status: "no_access" } | { status: "error" }
+  | { status: "loading" } | { status: "off" } | { status: "misconfigured"; configError: string } | { status: "anonymous"; /** Inscription publique ouverte (lu côté serveur) : sinon aucun lien d'inscription n'est proposé. */ signupOpen?: boolean } | { status: "no_access" } | { status: "error" }
   | { status: "ready"; email: string; profile: ParticipantProfile | null; profileAvailable: boolean; /** Preuve serveur d'une réservation confirmée (jamais déduit côté navigateur). */ traveler?: Traveler };
 export type Traveler = "none" | "verified" | "unknown";
 
@@ -22,7 +22,8 @@ async function load() {
     if (j.mode === "off") set({ status: "off" });
     else if (j.mode === "misconfigured") set({ status: "misconfigured", configError: String(j.configError ?? "") });
     else if (j.status === "ready") set({ status: "ready", email: String(j.email ?? ""), profile: j.profile ?? null, profileAvailable: j.profileAvailable !== false, traveler: j.traveler === "verified" ? "verified" : j.traveler === "none" ? "none" : "unknown" });
-    else if (j.status === "anonymous" || j.status === "no_access") set({ status: j.status });
+    else if (j.status === "anonymous") set({ status: "anonymous", signupOpen: j.signupOpen === true });
+    else if (j.status === "no_access") set({ status: "no_access" });
     else set({ status: "error" });
   } catch { set({ status: "error" }); }
 }

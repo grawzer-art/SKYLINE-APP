@@ -85,8 +85,8 @@ function Memories() {
  * Action contextuelle UNIQUE de HOME (V3.2) : seulement quand elle est utile à ce visiteur — se connecter, ou compléter son profil.
  * Jamais de lien vers MY FLIGHT (c'est l'onglet voisin), jamais de bouton quand il n'y a rien à faire. Destinations existantes uniquement.
  */
-function contextualCta(status: string, hasName: boolean): { label: string; href: string; testid: string } | null {
-  if (status === "anonymous") return { label: "Se connecter", href: "/v3/login?next=/v3/account", testid: "identity-anonymous" };
+function contextualCta(status: string, hasName: boolean, signupOpen = false): { label: string; href: string; testid: string } | null {
+  if (status === "anonymous") return { label: signupOpen ? "Se connecter ou créer un compte" : "Se connecter", href: "/v3/login?next=/v3/account", testid: "identity-anonymous" };
   if (status === "ready" && !hasName) return { label: "Compléter mon profil", href: "/v3/account", testid: "identity-incomplete" };
   return null;
 }
@@ -96,7 +96,7 @@ export function V3Home({ signal }: { signal?: Signal }) {
   const identity = useParticipantIdentity();
   const c = cfg[phase];
   // Revue locale : ancien comportement (identité de démonstration en haut, lien My Flight). Live : photo plein écran + une seule action contextuelle.
-  const action = x.review ? { label: c.cta.label, href: c.cta.href, testid: "home-cta" } : contextualCta(identity.status, !!identityName(identity));
+  const action = x.review ? { label: c.cta.label, href: c.cta.href, testid: "home-cta" } : contextualCta(identity.status, !!identityName(identity), identity.status === "anonymous" && identity.signupOpen === true);
   const below = x.review || (phase === "before" && !!signal) || phase === "after";   // des sections suivent le visuel
   const full = !x.review && !below;   // photo plein écran, sans défilement, sous la barre du bas translucide
   return (

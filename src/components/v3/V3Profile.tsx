@@ -76,9 +76,10 @@ function AccountBlock() {
   return (
     <Block label="Mon compte SKYLINE">
       {id.status === "ready" ? <Link href="/v3/account" className={link} data-testid="account-link"><span><span className="block">{name ?? "Compléter mon profil"}</span><span className="block text-[0.78rem] text-dim">{id.email}</span></span><span aria-hidden className="text-silver">→</span></Link>
-        : id.status === "no_access" ? <p role="status" className="rounded-[10px] border border-line p-4 text-[0.92rem] leading-snug text-cloud/85">Ce compte n&apos;a pas accès à l&apos;espace participants. Contactez l&apos;organisation SKYLINE.</p>
+        : id.status === "no_access" ? <p role="status" className="rounded-[10px] border border-line p-4 text-[0.92rem] leading-snug text-cloud/85">Ce compte n&apos;a pas accès à l&apos;espace participants (inscription non terminée ou accès désactivé). Contactez l&apos;organisation SKYLINE.</p>
         : id.status === "error" ? <p role="status" className="text-[0.9rem] text-dim">Compte momentanément indisponible.</p>
         : <Link href="/v3/login?next=/v3/account" className={link} data-testid="login-link">Se connecter<span aria-hidden className="text-silver">→</span></Link>}
+      {id.status === "anonymous" && id.signupOpen && <Link href="/v3/signup" className={link} data-testid="signup-link-profile">Créer un compte<span aria-hidden className="text-silver">→</span></Link>}
     </Block>
   );
 }

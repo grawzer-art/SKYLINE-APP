@@ -60,7 +60,7 @@ export function ClubSpaceReal() {
 
   if (identity.status === "loading" || club.status === "loading" || club.status === "idle" && identity.status === "ready")
     return shell(<p role="status" data-testid="club-loading" className="mt-16 text-[0.95rem] text-cloud/75">{l.loading}</p>);
-  if (identity.status !== "ready") return shell(<div className="mt-14"><h1 id="space-title" className="font-display text-[1.6rem]">{l.title}</h1><p className="mt-3 text-cloud/80">{l.signin}</p><Link href="/v3/login?next=/v3/club/space" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-cloud px-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-jet">{l.signinCta}</Link></div>);
+  if (identity.status !== "ready") return shell(<div className="mt-14"><h1 id="space-title" className="font-display text-[1.6rem]">{l.title}</h1><p className="mt-3 text-cloud/80">{l.signin}</p><Link href="/v3/login?next=/v3/club/space" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-cloud px-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-jet">{l.signinCta}</Link>{identity.status === "anonymous" && identity.signupOpen && <Link href="/v3/signup" data-testid="club-signup" className="mt-3 inline-flex min-h-12 items-center rounded-full border border-silver/45 px-6 font-mono text-[0.72rem] uppercase tracking-[0.14em]">Créer un compte</Link>}</div>);
   if (club.status === "unavailable" || club.status === "error")
     return shell(<div role="alert" className="mt-14"><h1 id="space-title" className="font-display text-[1.6rem]">{l.title}</h1><p className="mt-3 text-cloud/80">{club.status === "unavailable" ? l.unavailable : club.message}</p><Button variant="ghost" onClick={club.reload} className="mt-5">{l.retry}</Button></div>);
 
