@@ -70,3 +70,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: rapport-e2e, path: e2e.log }
+  rapport:
+    name: Rapport d'avancement
+    needs: [qualite, securite, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Synthèse dans le résumé du run (lue par GRAW, ChatGPT et Claude)
+        run: |
+          {
+            echo "## Rapport CI — ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}"
+            echo "| Contrôle | Résultat |"; echo "|---|---|"
+            echo "| Typage, lint, tests BD / RLS / migrations / isolation TEST-PRODUCTION | ${{ needs.qualite.result }} |"
+            echo "| Audit des dépendances livrées | ${{ needs.securite.result }} |"
+            echo "| Compilation et E2E participant (simulateur) | ${{ needs.e2e.result }} |"
+            echo; echo "Aucun déploiement ici : les Previews sont construites par l'intégration Vercel. Variables : \`node scripts/check-env.mjs\` (ne révèle aucune valeur)."
+          } >> "$GITHUB_STEP_SUMMARY"

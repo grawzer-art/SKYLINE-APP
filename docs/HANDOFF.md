@@ -18,3 +18,9 @@
 
 ## Verrou
 Aucun agent n'a de travail « en cours » sur une branche à cet instant.
+
+## Actions que ChatGPT peut faire directement (accès Vercel/Supabase)
+1. Vérifier les variables du projet Vercel utilisé pour la Preview de `feat/b4-4-club-consent` **sans révéler les valeurs** : exporter dans un environnement éphémère et lancer `node scripts/check-env.mjs --target=preview-test` (échoue si l'URL vise la production, si une clé secrète est exposée, ou si l'inscription est ouverte sans CAPTCHA réel / CGU / majorité).
+2. Confirmer le SMTP Brevo, les modèles d'e-mail (`{{ .Token }}`) et les URL de redirection de SKYLINE-TEST ; consigner le résultat dans `INFRASTRUCTURE.md`.
+3. Poser `PARTICIPANT_SIGNUP=on` (+ CGU `cgu-test-1`, `/legal/cgu`, majorité 18, Turnstile) **sur la branche de test uniquement**, redéployer, puis tester une vraie inscription.
+4. Fournir l'URL exacte de la dernière Preview Ready (inaccessible à Claude).
