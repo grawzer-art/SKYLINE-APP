@@ -1,6 +1,6 @@
 # PROJECT_STATUS — état réel du projet
 
-Mis à jour : 2026-11-26 · branche de développement : `feat/b4-4-club-consent` (dernier commit applicatif `2033090`) · `main` = `59284cd` (inchangée).
+Mis à jour : 2026-12-01 · branche de développement : `feat/b4-4-club-consent` (dernier commit applicatif `2033090`) · `main` = `59284cd` (inchangée).
 
 ## Opérationnel et prouvé par des tests
 - Navigation HOME / MY FLIGHT / EXPLORE / CLUB (états vides honnêtes, aucune donnée inventée).
@@ -10,6 +10,12 @@ Mis à jour : 2026-11-26 · branche de développement : `feat/b4-4-club-consent`
 - Consentement explicite `club-annuaire-1` + trace (B4.4) ; retrait toujours possible ; annuaire réservé aux voyageurs vérifiés ayant publié (réciprocité).
 - Preuves sur **SKYLINE-TEST réel** (transactions annulées) : 22/22 isolation (`live_selftest_rolled_back.sql`), 14/14 inscription (`live_signup_selftest_rolled_back.sql`), postcheck B4.4 15/15.
 - Sécurité : Next.js 16.4.6 (faille 16.3.0–16.4.4 corrigée) ; typage 0 erreur, lint 0 erreur.
+
+## Session du 2026-12-01 (Claude)
+- SKYLINE-TEST `ACTIVE_HEALTHY` ; CGU `cgu-test-1` (18 ans) présente ; B4.4 et B4.5 en place ; 0 compte, 0 profil ; aucune fonction exécutable par `anon`, aucune table sans RLS.
+- Accès à l'inscription : « Créer un compte » proposé depuis HOME, CLUB, profil et connexion **uniquement quand l'inscription est ouverte** (`/api/participant/me` → `signupOpen`) ; plus aucune mention d'invitation côté participants (STAFF inchangé). E2E : 492 réussis, 0 échec.
+- Automatisation : `scripts/check-env.mjs` (sans valeurs), `tests/isolation-guard.test.mts`, job « Rapport d'avancement » de la CI.
+- Branche : `chore/agent-coordination` (PR n°2 vers `feat/b4-4-club-consent`), CI et Vercel au vert.
 
 ## Non fonctionnel ou bloqué (action externe requise)
 | Blocage | Qui | Détail |
