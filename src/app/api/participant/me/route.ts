@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { connection } from "next/server";
-import { participantConfig } from "@/lib/participant/config";
+import { participantConfig, signupConfig } from "@/lib/participant/config";
 import { loadParticipantAccess, loadParticipantProfile } from "@/lib/participant/access";
 import { createServerSupabase } from "@/lib/supabase/server";
 
@@ -21,7 +21,7 @@ export async function GET() {
   if (cfg.mode === "misconfigured") return NextResponse.json({ mode: "misconfigured", configError: cfg.issue }, { headers: noStore });
   try {
     const supabase = await createServerSupabase(); const { data } = await supabase.auth.getUser();
-    if (!data.user) return NextResponse.json({ mode: "supabase", status: "anonymous" }, { headers: noStore });
+    if (!data.user) return NextResponse.json({ mode: "supabase", status: "anonymous", signupOpen: signupConfig().mode === "on" }, { headers: noStore });
     if (!(await loadParticipantAccess(supabase, data.user.id))) return NextResponse.json({ mode: "supabase", status: "no_access" }, { headers: noStore });
     const p = await loadParticipantProfile(supabase, data.user.id); const traveler = await travelerStatus(supabase);
     if (!p.ok) return NextResponse.json(p.unavailable ? { mode: "supabase", status: "ready", email: data.user.email ?? "", profile: null, profileAvailable: false, traveler } : { mode: "supabase", status: "error" }, { headers: noStore });

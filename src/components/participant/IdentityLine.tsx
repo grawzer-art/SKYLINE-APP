@@ -19,8 +19,8 @@ export function IdentityLine({ variant }: { variant: "legacy" | "v3" }) {
   if (id.status === "off") return variant === "legacy" ? <p className={wrap}>{user.fullName}</p> : <p className={wrap}>{user.fullName}<br /><span className={sub}>{user.memberLine}</span></p>;
   if (id.status === "loading") return <p className={wrap} aria-hidden>&nbsp;</p>;
   if (id.status === "misconfigured" || id.status === "error") return <p className={wrap} aria-hidden>&nbsp;</p>;
-  if (id.status === "anonymous") return <p className={wrap} data-testid="identity-anonymous">Bienvenue à bord{variant === "legacy" ? " " : <br />}<Link href="/v3/login?next=/v3/account" className={link}>Se connecter</Link></p>;
-  if (id.status === "no_access") return <p className={wrap} data-testid="identity-no-access">Compte sans accès participants{variant === "legacy" ? "" : <br />}<span className={sub}>{variant === "legacy" ? " " : ""}Accès non activé</span></p>;
+  if (id.status === "anonymous") return <p className={wrap} data-testid="identity-anonymous">Bienvenue à bord{variant === "legacy" ? " " : <br />}<Link href="/v3/login?next=/v3/account" className={link}>Se connecter</Link>{id.signupOpen && <> · <Link href="/v3/signup" className={link} data-testid="identity-signup">Créer un compte</Link></>}</p>;
+  if (id.status === "no_access") return <p className={wrap} data-testid="identity-no-access">Compte sans accès participants{variant === "legacy" ? "" : <br />}<span className={sub}>{variant === "legacy" ? " " : ""}Inscription non terminée ou accès désactivé</span></p>;
   if (name) return <p className={wrap} data-testid="identity-name">{name}{variant === "legacy" ? <span className={sub}>Participant · SKYLINE 2027</span> : <><br /><span className={sub}>Participant · SKYLINE 2027</span></>}</p>;
   return <p className={wrap} data-testid="identity-incomplete">Bienvenue à bord{variant === "legacy" ? " " : <br />}<Link href="/v3/account" className={link}>Compléter mon profil</Link></p>;
 }
