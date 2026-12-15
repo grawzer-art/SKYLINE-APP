@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
 import { Wordmark } from "@/components/ui/Wordmark";
@@ -47,6 +47,7 @@ export function V4Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname(); const reduce = useReducedMotion();
   const identity = useParticipantIdentity(); const name = identityName(identity) ?? "";
   const home = pathname === "/v4"; const back = headerBack(pathname);
+  useEffect(() => { document.body.classList.add("v4-skin"); return () => document.body.classList.remove("v4-skin"); }, []);   // peau V4 des feuilles modales (portail)
   return (
     <div className="v4">
       <style>{`

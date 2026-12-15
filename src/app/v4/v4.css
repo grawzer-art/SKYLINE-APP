@@ -34,3 +34,25 @@
   .v4-photo-zoom { transform: none; }
   .v4-bar { animation: none; transform: scaleY(0.6); }
 }
+
+/* ---------- Peau V4 des écrans hérités (profil CLUB, annuaire, souvenirs, SOUND…) ----------
+ * Les composants V3 restent la source des fonctionnalités et des états ; seule leur apparence est ramenée au langage V4 : angles droits, filets au lieu de cartes,
+ * champs soulignés, boutons carrés. Les avatars et pastilles (classes `size-*`) restent ronds. Portée : `#v4-main` uniquement (jamais /v3, jamais STAFF). */
+#v4-main [class*="rounded-[8px]"], #v4-main [class*="rounded-[10px]"], #v4-main [class*="rounded-[12px]"], #v4-main [class*="rounded-[14px]"], #v4-main [class*="rounded-xl"], #v4-main [class*="rounded-2xl"], #v4-main [class*="rounded-lg"] { border-radius: 0; }
+#v4-main a.rounded-full:not([class*="size-"]), #v4-main button.rounded-full:not([class*="size-"]) { border-radius: 0; }
+#v4-main .bg-surface-1, #v4-main .bg-surface-2 { background-color: transparent; }
+#v4-main [class*="border-line"][class*="border"]:not(input):not(textarea):not(select):not(li):not(dl):not(div[class*="divide"]) { border-left-width: 0; border-right-width: 0; }
+#v4-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), #v4-main textarea, #v4-main select { border-width: 0 0 1px; border-radius: 0; background: transparent; border-color: var(--v4-rule-strong); padding-inline: 0; }
+#v4-main input:focus, #v4-main textarea:focus, #v4-main select:focus { border-color: var(--sky-blue); }
+#v4-main h1.font-display, #v4-main h2.font-display { font-stretch: 125%; letter-spacing: -0.02em; }
+#v4-main [data-testid="dir-list"] li, #v4-main [data-testid="dir-list"] a { border-radius: 0; }
+
+/* Feuilles modales (rendues dans un portail) : même peau, tant que le cadre V4 est monté (classe posée sur <body> par V4Shell). */
+body.v4-skin [role="dialog"] [class*="rounded-[8px]"], body.v4-skin [role="dialog"] [class*="rounded-[10px]"], body.v4-skin [role="dialog"] [class*="rounded-[12px]"], body.v4-skin [role="dialog"] [class*="rounded-[14px]"], body.v4-skin [role="dialog"] [class*="rounded-xl"], body.v4-skin [role="dialog"] [class*="rounded-2xl"], body.v4-skin [role="dialog"] [class*="rounded-lg"] { border-radius: 0; }
+body.v4-skin [role="dialog"] a.rounded-full:not([class*="size-"]), body.v4-skin [role="dialog"] button.rounded-full:not([class*="size-"]) { border-radius: 0; }
+body.v4-skin [role="dialog"] .bg-surface-1, body.v4-skin [role="dialog"] .bg-surface-2 { background-color: transparent; }
+body.v4-skin [role="dialog"] [class*="border-line"][class*="border"]:not(input):not(textarea):not(select):not(li):not(dl):not(div[class*="divide"]) { border-left-width: 0; border-right-width: 0; }
+body.v4-skin [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), body.v4-skin [role="dialog"] textarea, body.v4-skin [role="dialog"] select { border-width: 0 0 1px; border-radius: 0; background: transparent; border-color: var(--v4-rule-strong); padding-inline: 0; }
+body.v4-skin [role="dialog"] input:focus, body.v4-skin [role="dialog"] textarea:focus, body.v4-skin [role="dialog"] select:focus { border-color: var(--sky-blue); }
+body.v4-skin [role="dialog"] h1.font-display, body.v4-skin [role="dialog"] h2.font-display { font-stretch: 125%; letter-spacing: -0.02em; }
+body.v4-skin [role="dialog"] [data-testid="dir-list"] li, body.v4-skin [role="dialog"] [data-testid="dir-list"] a { border-radius: 0; }
