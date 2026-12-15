@@ -41,7 +41,7 @@ const SoundCtx = createContext<Ctx | null>(null);
 export const useSound = () => { const c = useContext(SoundCtx); if (!c) throw new Error("useSound hors SoundProvider"); return c; };
 
 const SOUND_PATH = "/v3/explore/sound";
-const HIDE_MINI = ["/v3/explore/sound", "/v3/club/messages/", "/v3/wireframes", "/v3/screens", "/signal/"];
+const HIDE_MINI = ["/v3/explore/sound", "/v4/explore/sound", "/v3/club/messages/", "/v4/club/messages/", "/v3/wireframes", "/v3/screens", "/signal/"];
 
 /**
  * Gestionnaire SoundCloud GLOBAL (monté dans le layout racine, donc commun à `/` et `/v3/**`).
@@ -176,7 +176,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
       {showMini && (
         <div role="region" aria-label="Mini-lecteur SKYLINE SOUND" className="fixed inset-x-0 bottom-[calc(var(--nav-h)+var(--safe-bottom))] z-40 mx-auto w-full max-w-[480px] border-t border-cloud/15 bg-jet/90 px-3 py-2 backdrop-blur-2xl">
           <div className="flex items-center gap-2">
-            <Link href={SOUND_PATH} aria-label="Ouvrir SKYLINE SOUND" className="flex min-h-11 min-w-0 flex-1 flex-col justify-center pl-2">
+            <Link href={pathname.startsWith("/v4") ? "/v4/explore/sound" : SOUND_PATH} aria-label="Ouvrir SKYLINE SOUND" className="flex min-h-11 min-w-0 flex-1 flex-col justify-center pl-2">
               <span className="truncate text-[0.92rem] leading-tight">{track?.title || collection.title}</span>
               <span className="truncate font-mono text-[0.72rem] uppercase tracking-[0.1em] text-cloud/70">{["SoundCloud", track?.artist].filter(Boolean).join(" · ")}</span>
             </Link>

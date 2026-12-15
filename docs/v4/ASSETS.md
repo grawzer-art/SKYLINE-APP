@@ -1,0 +1,6 @@
+# SKYLINE V4 — Ressources visuelles
+
+**Disponibles (réelles, fournies par SKYLINE)** : 13 archives de la première édition `public/photos/*.jpg` (1200×1800, ≈ 130–310 ko) — hublot au soleil couchant, cabine, DJ, laser, aéroport d'Ibiza, passerelle. Utilisées par V4 : `window-sunset` (hero), `dj-set`, `ibiza-airport`, pellicule « Souvenirs » (8 images). Aucune image générée. Légende neutre « Archives SKYLINE » ; aucune personne n'est nommée.
+**Droits** : la diffusion publique de ces archives n'est **pas confirmée** (décision antérieure de GRAW). Les Previews sont non indexées (`noindex`). **À obtenir avant lancement public** : autorisation de diffusion des images et des personnes reconnaissables.
+**Manquent pour la version finale** : vidéo de hero (MP4 H.264 + WebM, 8–12 s, 1080×1920, ≤ 3 Mo, sans son) ; aftermovie (HLS ou lien plateforme) ; portraits de l'équipe (1200×1500) ; images d'Ibiza hors aéroport (paysage 2400×1600) ; version vectorielle du logotype et de l'emblème ; fichiers licenciés Helvetica Now / Druk Wide (`.woff2`). Ressources temporaires : repérées dans le code (`P(...)` de `V4Home`) et remplaçables en changeant un nom de fichier.
+**Optimisation** : `next/image` (AVIF/WebP, `sizes` 100vw plafonné à 480 px), chargement différé sous la ligne de flottaison, `priority` sur le seul hero.

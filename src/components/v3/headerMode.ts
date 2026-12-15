@@ -7,7 +7,10 @@
  * La revue locale (prototype interne) garde toujours l'ancien en-tête.
  */
 export type HeaderMode = "compact" | "home" | "legacy";
+/** V4 : mêmes écrans, mêmes en-têtes (le chemin `/v4/...` est ramené à son équivalent `/v3/...`). */
+const v3 = (p: string) => p.replace(/^\/v4(?=\/|$)/, "/v3");
 export function headerMode(pathname: string, review: boolean): HeaderMode {
+  pathname = v3(pathname);
   if (review) return "legacy";
   if (pathname === "/v3") return "home";   // HOME : logo SKYLINE fort (26 px) sur la photo plein écran, sans nom d'écran
   return pathname === "/v3/flight" || pathname === "/v3/club" || pathname.startsWith("/v3/club/") || pathname === "/v3/profile" || pathname === "/v3/account" ? "compact" : "legacy";
@@ -15,6 +18,7 @@ export function headerMode(pathname: string, review: boolean): HeaderMode {
 
 /** Nom d'écran affiché dans l'en-tête compact (court : il doit tenir à côté du logo à 320 px). */
 export function headerLabel(pathname: string): string {
+  pathname = v3(pathname);
   if (pathname === "/v3/flight") return "MY FLIGHT";
   if (pathname === "/v3/club") return "CLUB";
   if (pathname.startsWith("/v3/club/space")) return "PROFIL CLUB";
@@ -29,6 +33,10 @@ export function headerLabel(pathname: string): string {
 
 /** Flèche de retour (second niveau) ; `null` = écran racine d'un onglet ou de l'avatar. */
 export function headerBack(pathname: string): { href: string; label: string } | null {
+  const v4 = pathname.startsWith("/v4"); pathname = v3(pathname);
+  const b = backV3(pathname); return b && v4 ? { ...b, href: b.href.replace(/^\/v3/, "/v4") } : b;
+}
+function backV3(pathname: string): { href: string; label: string } | null {
   if (pathname.startsWith("/v3/club/") && pathname !== "/v3/club/") return { href: "/v3/club", label: "Club" };
   if (pathname === "/v3/account") return { href: "/v3/profile", label: "Profil" };
   return null;

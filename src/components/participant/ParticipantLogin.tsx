@@ -6,9 +6,10 @@ import { useEmailCodeLogin } from "@/lib/auth/useEmailCodeLogin";
 import { safeParticipantNext } from "@/lib/participant/paths";
 import { rememberSpace } from "@/lib/space";
 import { cn } from "@/lib/cn";
+import "@/app/v4/v4.css";
 
-const field = "mt-2 min-h-12 w-full rounded-[8px] border border-line bg-surface-1 px-4 text-[1rem] outline-none focus:border-sky";
-const btn = "inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 font-mono text-[0.78rem] uppercase tracking-[0.14em] transition active:scale-[0.97] disabled:opacity-40";
+const field = "mt-1 min-h-14 w-full rounded-none border-0 border-b border-[var(--v4-rule-strong)] bg-transparent px-0 text-[1.15rem] outline-none transition-colors focus:border-sky";
+const btn = "v4-press inline-flex min-h-14 w-full items-center justify-center rounded-none px-6 font-mono text-[0.78rem] uppercase tracking-[0.16em] disabled:opacity-40";
 const label = "font-mono text-[0.75rem] uppercase tracking-[0.16em] text-cloud/72";
 
 /**
@@ -20,10 +21,11 @@ export function ParticipantLogin({ signupEnabled = false }: { signupEnabled?: bo
   const denied = q.get("denied") === "1"; const failed = q.get("error") === "1";
   const { email, setEmail, code, setCode, step, busy, msg, err, cool, send, verify, changeEmail } = useEmailCodeLogin({ next, onVerified: () => { rememberSpace("members"); window.location.assign(next); } });
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-[480px] px-5 pb-12 pt-[calc(var(--safe-top)+2rem)]">
+    <main className="v4 relative mx-auto min-h-dvh w-full max-w-[480px] px-5 pb-12 pt-[calc(var(--safe-top)+2rem)]">
+      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(var(--safe-top)+4.6rem)] h-px origin-left bg-gradient-to-r from-cloud/60 via-sky/60 to-transparent" style={{ animation: "v4-horizon 700ms var(--v4-ease) both" }} />
       <Wordmark />
-      <p className="mt-12 font-mono text-[0.75rem] uppercase tracking-[0.22em] text-sky">Mon espace</p>
-      <h1 className="font-display mt-2 text-[clamp(2.1rem,10.5vw,3rem)] leading-[0.95]">Connexion</h1>
+      <p className="v4-label mt-14 text-sky">Mon espace</p>
+      <h1 className="v4-mega mt-3" style={{ fontSize: "clamp(1.7rem, 9.4vw, 2.9rem)" }}>Connexion</h1>
       <p className="mt-4 max-w-[34ch] text-[1.02rem] leading-snug text-cloud/85">Connectez-vous avec votre adresse e-mail. Aucun mot de passe : un code vous est envoyé.</p>
 
       {denied && <p role="alert" className="mt-6 rounded-[8px] border border-sunset/60 p-4 text-[0.95rem] leading-snug">Ce compte n&apos;a pas accès à l&apos;espace participants (inscription non terminée ou compte désactivé). Terminez votre inscription ou contactez l&apos;organisation SKYLINE.</p>}

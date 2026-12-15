@@ -1,0 +1,58 @@
+/* SKYLINE V4 — design system : tokens CSS, échelle typographique, motif d'altitude, états. Importé par src/app/v4/layout.tsx. */
+.v4 {
+  --v4-pad: 1.25rem;             /* gouttière : 20 px */
+  --v4-rule: rgb(245 245 243 / 0.16);
+  --v4-rule-strong: rgb(245 245 243 / 0.42);
+  --v4-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --v4-dur-quick: 220ms; --v4-dur-base: 380ms; --v4-dur-slow: 700ms;
+  --v4-nav: 56px;
+  background: var(--jet-black); color: var(--cloud-white);
+}
+/* Échelle typographique (clamp = fluide de 320 à 480 px) */
+.v4-mono   { font-family: var(--font-mono-stack); font-variant-numeric: tabular-nums; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.7rem; line-height: 1.5; }
+.v4-label  { font-family: var(--font-mono-stack); text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.68rem; color: rgb(245 245 243 / 0.72); }
+.v4-mega   { font-family: var(--font-display-stack); font-weight: 900; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.035em; line-height: 0.86; font-size: clamp(2rem, 12.4vw, 3.8rem); }
+.v4-title  { font-family: var(--font-display-stack); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92; font-size: clamp(1.7rem, 8.6vw, 2.5rem); }
+.v4-lede   { font-weight: 300; font-size: clamp(1.15rem, 5.6vw, 1.45rem); line-height: 1.28; letter-spacing: -0.005em; }
+.v4-body   { font-size: 0.98rem; line-height: 1.55; color: rgb(245 245 243 / 0.82); }
+.v4-rule   { height: 1px; background: var(--v4-rule); }
+/* Échelle d'altitude : graduations régulières (grand trait toutes les 5) — le motif signature */
+.v4-scale  { background-image: repeating-linear-gradient(to bottom, var(--v4-rule-strong) 0 1px, transparent 1px 8px), repeating-linear-gradient(to bottom, var(--cloud-white) 0 1px, transparent 1px 40px); background-size: 6px 100%, 14px 100%; background-repeat: no-repeat; }
+/* Révélation à l'entrée dans l'écran (opacity + transform uniquement) */
+.v4-reveal { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity var(--v4-dur-slow) var(--v4-ease), transform var(--v4-dur-slow) var(--v4-ease); transition-delay: var(--d, 0ms); }
+.v4-reveal[data-in="1"] { opacity: 1; transform: none; }
+.v4-photo-zoom { transform: scale(1.06) translate3d(0, var(--py, 0px), 0); will-change: transform; }
+@keyframes v4-horizon { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes v4-lift { to { transform: translate3d(0, -100%, 0); } }
+@keyframes v4-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes v4-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+.v4-bar { transform-origin: bottom; animation: v4-bar 900ms var(--v4-ease) infinite; }
+.v4-press { transition: transform var(--v4-dur-quick) var(--v4-ease), opacity var(--v4-dur-quick); }
+.v4-press:active { transform: scale(0.97); opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  .v4-reveal { opacity: 1; transform: none; transition: none; }
+  .v4-photo-zoom { transform: none; }
+  .v4-bar { animation: none; transform: scaleY(0.6); }
+}
+
+/* ---------- Peau V4 des écrans hérités (profil CLUB, annuaire, souvenirs, SOUND…) ----------
+ * Les composants V3 restent la source des fonctionnalités et des états ; seule leur apparence est ramenée au langage V4 : angles droits, filets au lieu de cartes,
+ * champs soulignés, boutons carrés. Les avatars et pastilles (classes `size-*`) restent ronds. Portée : `#v4-main` uniquement (jamais /v3, jamais STAFF). */
+#v4-main [class*="rounded-[8px]"], #v4-main [class*="rounded-[10px]"], #v4-main [class*="rounded-[12px]"], #v4-main [class*="rounded-[14px]"], #v4-main [class*="rounded-xl"], #v4-main [class*="rounded-2xl"], #v4-main [class*="rounded-lg"] { border-radius: 0; }
+#v4-main a.rounded-full:not([class*="size-"]), #v4-main button.rounded-full:not([class*="size-"]) { border-radius: 0; }
+#v4-main .bg-surface-1, #v4-main .bg-surface-2 { background-color: transparent; }
+#v4-main [class*="border-line"][class*="border"]:not(input):not(textarea):not(select):not(li):not(dl):not(div[class*="divide"]) { border-left-width: 0; border-right-width: 0; }
+#v4-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), #v4-main textarea, #v4-main select { border-width: 0 0 1px; border-radius: 0; background: transparent; border-color: var(--v4-rule-strong); padding-inline: 0; }
+#v4-main input:focus, #v4-main textarea:focus, #v4-main select:focus { border-color: var(--sky-blue); }
+#v4-main h1.font-display, #v4-main h2.font-display { font-stretch: 125%; letter-spacing: -0.02em; }
+#v4-main [data-testid="dir-list"] li, #v4-main [data-testid="dir-list"] a { border-radius: 0; }
+
+/* Feuilles modales (rendues dans un portail) : même peau, tant que le cadre V4 est monté (classe posée sur <body> par V4Shell). */
+body.v4-skin [role="dialog"] [class*="rounded-[8px]"], body.v4-skin [role="dialog"] [class*="rounded-[10px]"], body.v4-skin [role="dialog"] [class*="rounded-[12px]"], body.v4-skin [role="dialog"] [class*="rounded-[14px]"], body.v4-skin [role="dialog"] [class*="rounded-xl"], body.v4-skin [role="dialog"] [class*="rounded-2xl"], body.v4-skin [role="dialog"] [class*="rounded-lg"] { border-radius: 0; }
+body.v4-skin [role="dialog"] a.rounded-full:not([class*="size-"]), body.v4-skin [role="dialog"] button.rounded-full:not([class*="size-"]) { border-radius: 0; }
+body.v4-skin [role="dialog"] .bg-surface-1, body.v4-skin [role="dialog"] .bg-surface-2 { background-color: transparent; }
+body.v4-skin [role="dialog"] [class*="border-line"][class*="border"]:not(input):not(textarea):not(select):not(li):not(dl):not(div[class*="divide"]) { border-left-width: 0; border-right-width: 0; }
+body.v4-skin [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), body.v4-skin [role="dialog"] textarea, body.v4-skin [role="dialog"] select { border-width: 0 0 1px; border-radius: 0; background: transparent; border-color: var(--v4-rule-strong); padding-inline: 0; }
+body.v4-skin [role="dialog"] input:focus, body.v4-skin [role="dialog"] textarea:focus, body.v4-skin [role="dialog"] select:focus { border-color: var(--sky-blue); }
+body.v4-skin [role="dialog"] h1.font-display, body.v4-skin [role="dialog"] h2.font-display { font-stretch: 125%; letter-spacing: -0.02em; }
+body.v4-skin [role="dialog"] [data-testid="dir-list"] li, body.v4-skin [role="dialog"] [data-testid="dir-list"] a { border-radius: 0; }
