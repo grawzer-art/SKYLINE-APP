@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Initials } from "@/components/v3/ui";
@@ -32,10 +32,12 @@ function Intro() {
 
 /** Transition « Horizon » : un filet traverse l'écran à chaque changement de destination (transform + opacity, 380 ms). */
 function Horizon({ pathname }: { pathname: string }) {
-  const first = useRef(true); const reduce = useReducedMotion();
-  const skip = first.current; useEffect(() => { first.current = false; }, []);
-  if (skip || reduce) return null;
-  return <span key={pathname} aria-hidden className="v4-horizon pointer-events-none fixed inset-x-0 top-1/2 z-[60] mx-auto h-px max-w-[480px] bg-cloud/80" />;
+  const reduce = useReducedMotion();
+  // Dérivation d'état pendant le rendu (motif React) : on mémorise la destination précédente ; le filet n'existe qu'après un VRAI changement.
+  const [seen, setSeen] = useState(pathname); const [run, setRun] = useState<string | null>(null);
+  if (seen !== pathname) { setSeen(pathname); setRun(pathname); }
+  if (!run || reduce) return null;
+  return <span key={run} aria-hidden className="v4-horizon pointer-events-none fixed inset-x-0 top-1/2 z-[60] mx-auto h-px max-w-[480px] bg-cloud/80" />;
 }
 
 export function V4Shell({ children }: { children: React.ReactNode }) {
