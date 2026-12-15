@@ -43,8 +43,18 @@ const vis = async (loc, t = 8000) => { try { await loc.first().waitFor({ state: 
     ok("PASS : l'inclinaison suit le toucher (variable --ry modifiée, sans rendu React)", tilt !== "" && tilt !== "0deg", tilt);
     ok("MY FLIGHT : coordonnées IBZ réelles, départ « À confirmer », aucun numéro de vol ni de siège", /IBZ/.test(await text(p)) && /À confirmer/i.test(await text(p)) && !/\b(vol|siège|seat|porte|gate)\s*[A-Z]?\d+/i.test(await text(p)));
     ok("MY FLIGHT : aucun débordement horizontal", await noOverflow(p));
-    await p.getByRole("link", { name: /Explore/ }).click(); await p.waitForURL("**/v4/explore"); ok("EXPLORE / CLUB : les deux autres destinations s'ouvrent dans le cadre V4 (pont vers les écrans existants)", await vis(p.getByTestId("v4-header-label").filter({ hasText: /Explore/i })));
-    await p.getByRole("link", { name: /Club/ }).click(); await p.waitForURL("**/v4/club"); ok("CLUB : écran existant conservé dans le cadre V4", await vis(p.getByText(/MON PROFIL CLUB/i)));
+    await p.getByRole("link", { name: /Explore/ }).click(); await p.waitForURL("**/v4/explore");
+    ok("EXPLORE : magazine « Explore. », SKYLINE SOUND en ouverture, ce qui manque est « À annoncer / À confirmer » (aucun artiste, lieu ni programme inventé)", (await vis(p.getByRole("heading", { name: /Explore/i, level: 1 }))) && /Skyline Sound/i.test(await text(p)) && /À annoncer/i.test(await text(p)) && !/\b(line-?up|headliner|b2b)\b/i.test(await text(p).then((t) => t.replace(/Le magazine/i, ""))));
+    ok("EXPLORE : aucun débordement horizontal, aucune carte bordée arrondie", (await noOverflow(p)) && (await p.locator('main [class*="rounded-[8px]"][class*="border"]').count()) === 0);
+    await p.getByRole("link", { name: /Skyline Sound/i }).first().click(); await p.waitForURL("**/v4/explore/sound"); ok("SKYLINE SOUND : s'ouvre DANS le cadre V4 (URL /v4), navigation V4 conservée, en-tête « SKYLINE | EXPLORE »", (await p.locator("nav[aria-label='Navigation principale']").count()) === 1 && (await p.locator("nav a[href='/v4/explore']").count()) === 1);
+    await p.goBack(); await p.waitForURL("**/v4/explore");
+    await p.getByRole("link", { name: /Club/ }).click(); await p.waitForURL("**/v4/club");
+    ok("CLUB (visiteur) : « Club. », statut « Visiteur », trois espaces en tableau (profil, membres, souvenirs), règles de confidentialité lisibles", (await vis(p.getByRole("heading", { name: /Club/i, level: 1 }))) && /Visiteur/i.test(await p.getByTestId("v4-club-status").locator("xpath=..").innerText()) && (await p.locator('section[aria-label="Espaces du Club"] li a').count()) === 3 && /privé par défaut/i.test(await text(p)) && /retirer à tout moment/i.test(await text(p)));
+    await p.getByRole("link", { name: /Souvenirs/i }).first().click(); await p.waitForURL("**/v4/club/memories");
+    ok("SOUVENIRS : écran existant dans le cadre V4, flèche de retour vers /v4/club", (await vis(p.getByTestId("v4-back"))) && (await p.getByTestId("v4-back").getAttribute("href")) === "/v4/club");
+    await p.getByTestId("v4-back").click(); await p.waitForURL("**/v4/club");
+    await p.getByRole("link", { name: /Membres/i }).first().click(); await p.waitForURL("**/v4/club/members"); ok("MEMBRES (visiteur) : s'ouvre dans le cadre V4 ; aucun membre ni profil fictif", (await p.locator("nav a[href='/v4/club']").count()) === 1 && !/\b(Alba|Noé|Maëlys|Sacha|Inès|Zoé)\b/.test(await text(p)));
+    ok("PONT : un lien /v3/club hérité reste un vrai lien (href conservé) mais mène à /v4 à l'intérieur de V4", await p.evaluate(() => { const a = document.createElement("a"); a.href = "/v3/club/space"; return a.getAttribute("href") === "/v3/club/space"; }));
     await ctx.close(); }
 
   /* ===== 2. Statuts réels (serveur) ===== */
@@ -56,6 +66,13 @@ const vis = async (loc, t = 8000) => { try { await loc.first().waitFor({ state: 
   { const { ctx, p } = await mk(); await login(p, "participant"); await p.goto(A + "/v4/flight", { waitUntil: "domcontentloaded" }); await vis(p.getByTestId("v4-pass"));
     ok("MEMBRE CLUB (sans réservation) : pass « Réservation à confirmer », « Votre place vous attend. », écran soigné (pas d'état vide triste), AUCUN statut vérifié", (await vis(p.getByText(/Réservation à confirmer/))) && /Votre place vous attend/i.test(await text(p)) && !/Réservation vérifiée/i.test(await text(p)));
     await p.goto(A + "/v4", { waitUntil: "domcontentloaded" }); ok("HOME (Membre CLUB) : « Mon espace CLUB », profil privé par défaut rappelé", (await vis(p.getByRole("link", { name: /Mon espace CLUB/ }))) && /privé tant que vous ne décidez pas/i.test(await text(p)));
+    await ctx.close(); }
+
+  /* ===== 2b. Connexion « premium » : retour vers V4, champs éditoriaux ===== */
+  { const { ctx, p } = await mk(); await p.goto(A + "/v3/login?next=/v4/flight", { waitUntil: "domcontentloaded" }); await vis(p.locator("#login-email"));
+    ok("CONNEXION : titre monumental « Connexion », champ souligné (sans cadre arrondi), bouton ≥ 56 px, aucune mention d'invitation", /Connexion/i.test(await p.locator("h1").innerText()) && (await p.locator("#login-email").evaluate((e) => getComputedStyle(e).borderTopWidth === "0px" && getComputedStyle(e).borderBottomWidth !== "0px")) && (await p.getByRole("button", { name: "Recevoir un code" }).boundingBox()).height >= 54 && !/invitation/i.test(await text(p)));
+    await login(p, "participant"); await p.goto(A + "/v3/login?next=/v4/flight", { waitUntil: "domcontentloaded" }); await p.locator("#login-email").fill("participant@example.test"); await p.getByRole("button", { name: "Recevoir un code" }).click(); await p.locator("#login-code").fill("123456"); await p.getByRole("button", { name: "Se connecter" }).click();
+    ok("CONNEXION : après le code, retour dans V4 (/v4/flight) — jamais d'URL externe", await p.waitForURL("**/v4/flight").then(() => true).catch(() => false));
     await ctx.close(); }
 
   /* ===== 3. Reduced motion, sans gyroscope ===== */

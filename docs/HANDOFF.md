@@ -2,6 +2,8 @@
 
 ## Dernier état (2026-12-14, Claude Code) — SKYLINE V4
 - Branche **`feat/v4-above-the-ordinary`** (issue de `chore/agent-coordination`) : prototype V4 sous `/v4` (HOME narratif + échelle d'altitude, navigation typographique, ouverture de marque, transition Horizon, MY FLIGHT avec pass recto/verso). Docs : `docs/v4/` (DIRECTION, DESIGN-SYSTEM, ASSETS, WALLET, PERFORMANCE, CASE-STUDY). E2E : `tests/e2e-v4.cjs` (40 contrôles) dans `tests/run-participant.sh`.
+- **Phase F (2026-12-15)** : EXPLORE (magazine), CLUB (tableau d'entrées, statut réel, règles de confidentialité lisibles), connexion « premium » (retour `next` vers `/v4` autorisé, liste fermée `/v3` et `/v4`), écrans hérités (profil CLUB, annuaire, souvenirs, messages, SKYLINE SOUND) servis sous `/v4/...` avec **pont de liens** (`src/lib/v4/bridge.ts`, `LinkBridge`) : on ne quitte jamais le cadre V4. Suite : 539 contrôles réussis, 0 échec.
+- **Reste (phase F suite)** : recomposer le contenu intérieur des écrans hérités (profil CLUB, annuaire, souvenirs, SOUND, compte, profil, inscription) dans le langage V4 ; composants génériques (champs, sheets, notifications) ; basculer `/` vers `/v4` **après validation de GRAW**.
 - À valider visuellement par GRAW sur iPhone (Preview Vercel de la branche, non indexée). Phase F (EXPLORE, CLUB, connexion, composants génériques) **après** validation de la direction.
 - Contrainte : droits de diffusion des archives photo à confirmer avant lancement public (`docs/v4/ASSETS.md`).
 

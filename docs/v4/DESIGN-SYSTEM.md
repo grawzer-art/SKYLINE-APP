@@ -27,3 +27,9 @@ Seules `transform` et `opacity` s'animent (+ `stroke-dashoffset` statique sur la
 ## Composants V4
 `V4Shell` (en-tête, navigation 01–04, transition Horizon, ouverture de marque) · `Altitude` · `Reveal` · `Parallax` · `V4Pass` (recto / verso / reflet) · `V4Home` · `V4Flight`. Navigation : filet actif partagé (`layoutId`) qui glisse entre les destinations ; le mini-lecteur SKYLINE SOUND existant se pose au-dessus de la barre (hauteur 60 px partagée).
 Reste à extraire en composants génériques (phase F) : boutons, champs, bottom sheet, notifications, états de chargement / vide / erreur (les versions V3 restent en service).
+
+## Phase F — généralisation (2026-12-15)
+- **EXPLORE** : magazine — ouverture photographique (SKYLINE SOUND), texte seul, destination décalée avec données réelles (IBZ) et lignes « À annoncer / À confirmer », révélations officielles, archives.
+- **CLUB** : « Statut » (Visiteur / Membre CLUB / Voyageur vérifié, lu côté serveur), trois entrées en tableau (filets, pas de cartes), règles de confidentialité en trois phrases.
+- **Connexion** : titre monumental, champs soulignés, boutons carrés, filet d'horizon ; libellés et identifiants de test inchangés ; le retour après code peut viser `/v4`.
+- **Écrans hérités** sous `/v4/...` + pont de liens : chrome V4 (en-tête avec libellé et flèche de retour, navigation 01–04) autour du contenu V3, restylage intérieur à suivre.

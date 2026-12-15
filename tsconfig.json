@@ -41,7 +41,9 @@
     ".next-db/types/**/*.ts",
     ".next-db/dev/types/**/*.ts",
     ".next-part/types/**/*.ts",
-    ".next-part/dev/types/**/*.ts"
+    ".next-part/dev/types/**/*.ts",
+    ".next-v4/types/**/*.ts",
+    ".next-v4/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

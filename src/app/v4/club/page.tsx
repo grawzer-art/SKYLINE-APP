@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { V3Club } from "@/components/v3/V3Club";
-
+import { V4Club } from "@/components/v4/V4Club";
 export const metadata: Metadata = { title: "Club" };
-/** PONT (prototype V4) : le contenu CLUB existant est affiché dans le nouveau cadre en attendant sa recomposition (phase F). */
-export default function Page() { return <V3Club />; }
+export default function Page() { return <V4Club />; }

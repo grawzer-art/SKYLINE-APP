@@ -3,10 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft } from "lucide-react";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { headerBack, headerLabel } from "@/components/v3/headerMode";
 import { Initials } from "@/components/v3/ui";
 import { identityName, useParticipantIdentity } from "@/lib/participant/useParticipantIdentity";
 import { Altitude } from "./Altitude";
+import { LinkBridge } from "./LinkBridge";
 import { v4Dur, v4Ease } from "@/design/v4";
 import { cn } from "@/lib/cn";
 
@@ -15,7 +18,7 @@ const tabs = [
   { n: "03", label: "Explore", href: "/v4/explore" }, { n: "04", label: "Club", href: "/v4/club" },
 ] as const;
 const isActive = (href: string, p: string) => (href === "/v4" ? p === "/v4" : p === href || p.startsWith(`${href}/`));
-const labelFor = (p: string) => tabs.find((t) => t.href !== "/v4" && isActive(t.href, p))?.label ?? "";
+const labelFor = (p: string) => headerLabel(p) || tabs.find((t) => t.href !== "/v4" && isActive(t.href, p))?.label.toUpperCase() || "";
 
 /** Ouverture de marque : filet d'horizon + logotype, 1,1 s, UNE fois par session (script de garde avant la première peinture), absente en reduced-motion. */
 function Intro() {
@@ -43,7 +46,7 @@ function Horizon({ pathname }: { pathname: string }) {
 export function V4Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname(); const reduce = useReducedMotion();
   const identity = useParticipantIdentity(); const name = identityName(identity) ?? "";
-  const home = pathname === "/v4";
+  const home = pathname === "/v4"; const back = headerBack(pathname);
   return (
     <div className="v4">
       <style>{`
@@ -61,6 +64,7 @@ export function V4Shell({ children }: { children: React.ReactNode }) {
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-jet from-25% via-jet/70 to-transparent" />
         <div className="flex h-12 items-center justify-between">
           <div className="flex min-w-0 items-center gap-3">
+            {back && <Link href={back.href} aria-label={`Retour : ${back.label}`} data-testid="v4-back" className="-ml-[13px] -mr-2 grid size-11 shrink-0 place-items-center text-cloud/85"><ArrowLeft size={18} strokeWidth={1.5} aria-hidden /></Link>}
             <Link href="/v4" aria-label="SKYLINE — accueil" className="flex min-h-11 items-center"><Wordmark size={home ? "lg" : "sm"} /></Link>
             {!home && <><span aria-hidden className="h-3.5 w-px bg-cloud/30" /><span data-testid="v4-header-label" className="v4-mono text-cloud/90">{labelFor(pathname)}</span></>}
           </div>
@@ -68,7 +72,7 @@ export function V4Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {home && <Altitude />}
-      <div id="v4-main" className={cn("relative mx-auto min-h-dvh w-full max-w-[480px] bg-jet overflow-x-clip", home ? "-mb-[calc(var(--nav-h)+var(--safe-bottom)+1.5rem)]" : "pb-4")}>{children}</div>
+      <div id="v4-main" className={cn("relative mx-auto min-h-dvh w-full max-w-[480px] bg-jet overflow-x-clip", home ? "-mb-[calc(var(--nav-h)+var(--safe-bottom)+1.5rem)]" : "pb-4")}><LinkBridge>{children}</LinkBridge></div>
       <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-[480px] bg-jet/90 pb-[var(--safe-bottom)] backdrop-blur-xl">
         <LayoutGroup id="v4-nav">
           <ul className="relative grid h-[var(--nav-h)] grid-cols-4 border-t border-[var(--v4-rule)]">
