@@ -1,6 +1,11 @@
 # HANDOFF — transmission entre agents
 
-## Dernier état (2026-11-26, Claude Code)
+## Dernier état (2026-12-14, Claude Code) — SKYLINE V4
+- Branche **`feat/v4-above-the-ordinary`** (issue de `chore/agent-coordination`) : prototype V4 sous `/v4` (HOME narratif + échelle d'altitude, navigation typographique, ouverture de marque, transition Horizon, MY FLIGHT avec pass recto/verso). Docs : `docs/v4/` (DIRECTION, DESIGN-SYSTEM, ASSETS, WALLET, PERFORMANCE, CASE-STUDY). E2E : `tests/e2e-v4.cjs` (40 contrôles) dans `tests/run-participant.sh`.
+- À valider visuellement par GRAW sur iPhone (Preview Vercel de la branche, non indexée). Phase F (EXPLORE, CLUB, connexion, composants génériques) **après** validation de la direction.
+- Contrainte : droits de diffusion des archives photo à confirmer avant lancement public (`docs/v4/ASSETS.md`).
+
+## État précédent (2026-11-26, Claude Code)
 - Branche de coordination : `chore/agent-coordination` (docs + CI + modèles), issue de `feat/b4-4-club-consent` (`2033090`). Rien de poussé sur `main`.
 - Le clone local de l'agent a été réinitialisé sur `main` : toujours repartir de `origin/<branche>`.
 - Accès de l'agent : Supabase TEST (SQL/migrations/logs via MCP) ; `gh` REST de dépôt ; **aucun** accès Vercel, Brevo, Cloudflare, API Actions, GraphQL.
